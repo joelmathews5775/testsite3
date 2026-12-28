@@ -9,22 +9,23 @@
   color-scheme: light;
 
   /* --- paper theme --- */
-  --bg: #E9EEF3;
-  --bg-grid: #DBE3EB;
-  --surface: #FCFDFE;
+  --bg: #F4F6F9;
+  --bg-grid: #E7EBF1;
+  --surface: #FFFFFF;
   --surface-raised: #FFFFFF;
-  --ink: #16202B;
-  --ink-soft: #48586A;
-  --ink-faint: #54687D;
-  --line: #C4D0DC;
-  --line-strong: #688098;
-  --accent: #C1441F;
-  --accent-text: #A83817;
+  --ink: #172031;
+  --ink-soft: #3D495C;
+  --ink-faint: #4F5B6F;
+  --line: #D2D9E4;
+  --line-strong: #6B778C;
+  --accent: #3B4BBF;
+  --accent-text: #3341A8;
   --accent-ink: #FFFFFF;
-  --focus-ring: #0B57D0;
-  --tag-bg: #DEE6EE;
-  --tag-ink: #2C3B4C;
-  --stamp: #1F6F4A;
+  --focus-ring: #A14A00;
+  --tag-bg: #E8EBFA;
+  --tag-ink: #27317A;
+  --stamp: #126744;
+  --danger: #A8231B;
 
   --font-display: Georgia, 'Times New Roman', serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -41,7 +42,7 @@
   --space-7: 3rem;
   --space-8: 4.5rem;
 
-  --shadow-card: 0 1px 0 var(--line-strong), 0 12px 24px -18px rgba(22, 32, 43, 0.35);
+  --shadow-card: 0 1px 0 var(--line-strong), 0 12px 24px -18px rgba(23, 32, 49, 0.28);
   --max-content: 74rem;
 
   /* One height and font size for every button on the site
@@ -55,22 +56,23 @@
   color-scheme: dark;
 
   /* --- blueprint theme --- */
-  --bg: #0E2A47;
-  --bg-grid: #123255;
-  --surface: #123457;
-  --surface-raised: #17406A;
-  --ink: #E7F0FA;
-  --ink-soft: #B7CBE2;
-  --ink-faint: #93AECF;
-  --line: #2C517C;
-  --line-strong: #6B93BE;
-  --accent: #FF8A5C;
-  --accent-text: #FF8A5C;
-  --accent-ink: #1B2130;
-  --focus-ring: #7FD0FF;
-  --tag-bg: #1B4A76;
-  --tag-ink: #D7E7F8;
-  --stamp: #6FD8A3;
+  --bg: #11151D;
+  --bg-grid: #191F2A;
+  --surface: #1A212D;
+  --surface-raised: #232B3A;
+  --ink: #E9EDF5;
+  --ink-soft: #C0C9D8;
+  --ink-faint: #A3AFC2;
+  --line: #323D50;
+  --line-strong: #71809A;
+  --accent: #9DABFF;
+  --accent-text: #AAB6FF;
+  --accent-ink: #131938;
+  --focus-ring: #FFC35C;
+  --tag-bg: #2A3457;
+  --tag-ink: #DDE2FF;
+  --stamp: #72D9A9;
+  --danger: #FFB0A6;
 
   --shadow-card: 0 1px 0 var(--line-strong), 0 16px 28px -18px rgba(0, 0, 0, 0.55);
 }
@@ -339,14 +341,10 @@ select, input {
 }
 
 .btn--danger {
-  /* Reuses the site's existing accent color rather than introducing
-     a separate red token — the accent is already a warm red/orange
-     in both themes, so it reads as "this one's different" without
-     adding a new color to the system. Used to visually separate a
-     destructive action (Remove) from a neutral one (View) that would
-     otherwise be styled identically. */
-  color: var(--accent-text);
-  border-color: var(--accent-text);
+  /* A separate red marks a destructive action (Remove) apart from
+     a neutral one (View). */
+  color: var(--danger);
+  border-color: var(--danger);
 }
 
 .btn--small {
@@ -914,7 +912,6 @@ select, input {
     padding-block: var(--space-3);
     gap: var(--space-2);
   }
-  .header-actions { gap: var(--space-2); }
 }
 
 @media (max-width: 480px) {
@@ -959,7 +956,6 @@ select, input {
   .skip-link:focus { left: var(--space-3); }
   .site-header .wrap { gap: var(--space-1); }
   .header-actions {
-    gap: var(--space-2);
     flex-shrink: 0;
   }
   .hero__panel { padding: var(--space-4); }
@@ -968,6 +964,95 @@ select, input {
   .ticket__stub { padding: var(--space-3) var(--space-4); }
   .ticket__id { overflow-wrap: anywhere; }
   .how-list { gap: var(--space-4); }
+}
+
+/* =========================================================
+   Tablet & mobile: side margins of about 6% of the screen,
+   with content text and button-group gaps scaled down from
+   the desktop sizes (tablet 95%, mobile 90%).
+   ========================================================= */
+@media (max-width: 1024px) {
+  .field select { font-size: 0.95rem; }
+  .wrap { padding-inline: max(1.25rem, 6vw); }
+  .skip-link:focus { left: max(1.25rem, 6vw); }
+  body, .ticket__overview { font-size: 0.95rem; }
+  .hero__eyebrow { font-size: 0.807rem; }
+  .hero__sub { font-size: 1.092rem; }
+  .hero__panel h2, .section-head h2 { font-size: 1.52rem; }
+  .hero__panel .hint, .field label { font-size: 0.95rem; }
+  .empty-state h3 { font-size: 1.092rem; }
+  .ticket__id { font-size: 0.855rem; }
+  .tag, .meta-item .meta-label { font-size: 0.741rem; }
+  .ticket__block h3 { font-size: 0.902rem; }
+  .saved-item__title { font-size: 0.997rem; }
+  .saved-item__meta { font-size: 0.76rem; }
+  .how-list li::before, .site-footer, .toast { font-size: 0.855rem; }
+  .how-list h3 { font-size: 1.045rem; }
+  .ticket__title { font-size: 1.75rem; }
+  .header-actions,
+  .ticket__actions,
+  .saved-item__actions { gap: 0.7rem; }
+}
+
+@media (max-width: 640px) {
+  .field select { font-size: 0.9rem; }
+  .wrap { padding-inline: max(1.25rem, 6vw); }
+  body, .ticket__overview { font-size: 0.9rem; }
+  .hero__eyebrow { font-size: 0.765rem; }
+  .hero__sub { font-size: 1.035rem; }
+  .hero__panel h2, .section-head h2 { font-size: 1.44rem; }
+  .hero__panel .hint, .field label { font-size: 0.9rem; }
+  .empty-state h3 { font-size: 1.035rem; }
+  .ticket__id { font-size: 0.81rem; }
+  .tag, .meta-item .meta-label { font-size: 0.702rem; }
+  .ticket__block h3 { font-size: 0.855rem; }
+  .saved-item__title { font-size: 0.945rem; }
+  .saved-item__meta { font-size: 0.72rem; }
+  .how-list li::before, .site-footer, .toast { font-size: 0.81rem; }
+  .how-list h3 { font-size: 0.99rem; }
+  .ticket__title { font-size: 1.4rem; }
+  .hero h1 { font-size: 2rem; }
+  .header-actions,
+  .ticket__actions,
+  .saved-item__actions { gap: 0.675rem; }
+}
+
+/* Small phones (under 390px): everything a step tighter, and the
+   header is allowed to wrap so the logo can never be overlapped. */
+@media (max-width: 389.98px) {
+  .field select { font-size: 0.85rem; }
+  .wrap { padding-inline: 1rem; }
+  .skip-link:focus { left: 1rem; }
+  body, .ticket__overview { font-size: 0.85rem; }
+  .hero__eyebrow { font-size: 0.722rem; }
+  .hero__sub { font-size: 0.977rem; }
+  .hero__panel h2, .section-head h2 { font-size: 1.36rem; }
+  .hero__panel .hint, .field label { font-size: 0.85rem; }
+  .empty-state h3 { font-size: 0.977rem; }
+  .ticket__id { font-size: 0.765rem; }
+  .tag, .meta-item .meta-label { font-size: 0.663rem; }
+  .ticket__block h3 { font-size: 0.807rem; }
+  .saved-item__title { font-size: 0.892rem; }
+  .saved-item__meta { font-size: 0.68rem; }
+  .how-list li::before, .site-footer, .toast { font-size: 0.765rem; }
+  .how-list h3 { font-size: 0.935rem; }
+  .ticket__title { font-size: 1.3rem; }
+  .hero h1 { font-size: 1.8rem; }
+  .ticket__actions,
+  .saved-item__actions,
+  .header-actions { gap: 0.6rem; }
+  .site-header .wrap { flex-wrap: wrap; gap: var(--space-2); }
+  .brand { min-width: max-content; }
+  .brand__name { font-size: 1.05rem; }
+  .header-actions { margin-left: auto; }
+  .theme-toggle { gap: 0.3rem; padding-inline: 0.4rem; }
+}
+
+@media (max-width: 359.98px) {
+  .site-header .wrap { gap: var(--space-1, 0.25rem); }
+  .brand__name { font-size: 1rem; }
+  .theme-toggle { padding-inline: 0.25rem; }
+  .theme-toggle__icon { width: 0.9rem; height: 0.9rem; }
 }
 
 @media (prefers-contrast: more) {

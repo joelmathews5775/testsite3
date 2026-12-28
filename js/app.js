@@ -232,7 +232,7 @@
             '<div class="meta-item"><span class="meta-label">Estimated time</span><span class="meta-value">' + escapeHtml(brief.estimatedTime) + '</span></div>' +
           '</div>' +
           '<div class="ticket__actions">' +
-            '<button type="button" class="btn btn--primary" id="save-btn" aria-pressed="' + saved + '">' +
+            '<button type="button" class="btn btn--primary" id="save-btn"' + (saved ? ' disabled' : '') + '>' +
               (saved ? 'Saved to your list' : 'Save to my list') +
             '</button>' +
             '<button type="button" class="btn btn--ghost" id="copy-btn">Copy brief as text</button>' +
@@ -251,6 +251,82 @@
 
     const downloadBtn = document.getElementById('download-btn');
     downloadBtn.addEventListener('click', function () { handleDownloadClick(brief, dateStr); });
+  }
+
+  function renderEmpty(message) {
+    resultRegion.innerHTML =
+      '<div class="empty-state" id="empty-state">' +
+        '<h3>No matching brief</h3>' +
+        '<p>' + escapeHtml(message) + '</p>' +
+      '</div>';
+    anotherBtn.hidden = true;
+  }
+
+  function generate() {
+    const pool = getFilteredPool();
+    persistFilters();
+
+    if (pool.length === 0) {
+      currentBrief = null;
+      currentDateStr = null;
+      const anyMatchAtAll = getFilteredPoolIncludingSaved().length > 0;
+      renderEmpty(
+        anyMatchAtAll
+          ? 'You\u2019ve already saved every brief that matches this filter \u2014 check your saved list below, or try a different platform or skill level.'
+          : 'There\u2019s no brief for that exact combination yet. Try a different platform or skill level.'
+      );
+      return;
+    }
+
+    const seen = getSeenIds();
+    let unseen = pool.filter(function (b) { return !seen.has(b.ticketId); });
+
+    if (unseen.length === 0) {
+      // Every brief matching this filter has already been shown this
+      // session — reset just this filter's slice of the seen list
+      // (not the whole session) so its cycle can start over, without
+      // touching progress on other filter combinations.
+      pool.forEach(function (b) { seen.delete(b.ticketId); });
+      setSeenIds(seen);
+      unseen = pool;
+    }
+
+    const brief = pickBrief(unseen);
+    if (!brief) return; // unreachable — unseen is never empty here, but stay defensive
+
+    lastTicketId = brief.ticketId;
+    currentBrief = brief;
+    currentDateStr = todayLabel();
+    markSeen(brief.ticketId);
+    renderTicket(brief, currentDateStr);
+
+    try {
+      sessionStorage.setItem(CURRENT_STORAGE_KEY, JSON.stringify({
+        ticketId: brief.ticketId,
+        dateStr: currentDateStr
+      }));
+    } catch (err) {
+      /* ignore */
+    }
+
+    const card = document.getElementById('ticket-card');
+    if (card) card.focus({ preventScroll: false });
+  }
+
+  function restoreCurrentTicket() {
+    try {
+      const raw = sessionStorage.getItem(CURRENT_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      const brief = PROJECT_BRIEFS.find(function (b) { return b.ticketId === saved.ticketId; });
+      if (!brief) return;
+      currentBrief = brief;
+      currentDateStr = saved.dateStr;
+      lastTicketId = brief.ticketId;
+      renderTicket(brief, saved.dateStr);
+    } catch (err) {
+      /* ignore */
+    }
   }
 
   // ---------------------------------------------------------
