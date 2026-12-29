@@ -45,8 +45,7 @@ const ENTRIES = [
   'supporters.html',
   'css',
   'js',
-  'favicon-dark.png',
-  'favicon-light.png',
+  'favicon.png',
   'og-image.png',
   'robots.txt',
   'sitemap.xml'

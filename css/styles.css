@@ -1055,6 +1055,53 @@ select, input {
   .theme-toggle__icon { width: 0.9rem; height: 0.9rem; }
 }
 
+/* =========================================================
+   Button states: the same colours on every device.
+   Hover only where a pointer can hover (on touch screens it
+   would stick after a tap); pressed works everywhere.
+   ========================================================= */
+.btn, .theme-toggle {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+@media (hover: hover) {
+  .btn:not([disabled]):hover,
+  .theme-toggle:hover { background-color: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+  .btn--danger:not([disabled]):hover { background-color: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+  .btn--primary:not([disabled]):hover {
+    background-color: color-mix(in srgb, var(--accent-text) 86%, var(--ink));
+    border-color: color-mix(in srgb, var(--accent-text) 86%, var(--ink));
+  }
+}
+
+.btn:not([disabled]):active,
+.theme-toggle:active { background-color: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
+.btn--danger:not([disabled]):active { background-color: color-mix(in srgb, var(--danger) 20%, var(--surface)); }
+.btn--primary:not([disabled]):active {
+  background-color: color-mix(in srgb, var(--accent-text) 72%, var(--ink));
+  border-color: color-mix(in srgb, var(--accent-text) 72%, var(--ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .theme-toggle { transition: none; }
+}
+
+/* Narrow screens: keep the focused skip link clear of the theme
+   toggle. Long text wraps to a second line when space runs out. */
+@media (max-width: 409.98px) {
+  .skip-link {
+    max-width: calc(100vw - 15.5rem);
+    padding-inline: 0.5rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+@media (max-width: 389.98px) {
+  .skip-link { max-width: calc(100vw - 14.25rem); }
+}
+
 @media (prefers-contrast: more) {
   :root {
     --line: var(--line-strong);
