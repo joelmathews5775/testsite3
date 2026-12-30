@@ -54,10 +54,9 @@
   function showToast(message) {
     if (!toastEl) return;
     toastEl.textContent = message;
-    toastEl.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
-      toastEl.hidden = true;
+      toastEl.textContent = '';
     }, 3200);
   }
 
@@ -363,12 +362,18 @@
   }
 
   function removeSavedBrief(ticketId) {
+    const index = getSavedList().findIndex(function (item) { return item.ticketId === ticketId; });
     const list = getSavedList().filter(function (item) { return item.ticketId !== ticketId; });
     setSavedList(list);
     renderSavedSection();
     if (currentBrief && currentBrief.ticketId === ticketId) {
       renderTicket(currentBrief, currentDateStr);
     }
+    // The Remove button is gone: focus the next one, or the section heading.
+    const removeButtons = savedRegion.querySelectorAll('[data-remove]');
+    const target = removeButtons[Math.min(index, removeButtons.length - 1)] ||
+      document.getElementById('saved-heading');
+    target.focus();
     showToast('Removed from your saved list.');
   }
 
@@ -376,6 +381,8 @@
     saveBrief(brief, dateStr);
     renderTicket(brief, dateStr);
     renderSavedSection();
+    // The Save button is now disabled, so move focus to the next action.
+    document.getElementById('copy-btn').focus({ preventScroll: true });
     showToast('Saved to your list.');
   }
 

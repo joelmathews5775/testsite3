@@ -854,7 +854,8 @@ select, input {
   box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
 }
 
-.toast[hidden] { display: none; }
+/* Stays in the accessibility tree so new messages are announced. */
+.toast:empty { opacity: 0; pointer-events: none; }
 /* =========================================================
    Responsive
    ========================================================= */
@@ -867,6 +868,12 @@ select, input {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* Below 911px: "Pull another" drops under the section text, like
+   "Download saved briefs". */
+@media (max-width: 910.98px) {
+  .result-section .section-head > div { flex-basis: 100%; }
 }
 
 @media (max-width: 900px) {

@@ -52,7 +52,7 @@
               id="theme-toggle"
               class="theme-toggle"
               aria-pressed="false"
-              aria-label="Switch to dark mode">
+              aria-label="Dark mode">
         <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <line x1="12" y1="2" x2="12" y2="4"></line>
@@ -157,7 +157,7 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 id="saved-heading">Your saved briefs</h2>
+          <h2 id="saved-heading" tabindex="-1">Your saved briefs</h2>
           <p>Saved for this browser session only — download them if you want to keep them for good.</p>
         </div>
         <button type="button" class="btn btn--ghost btn--small" id="download-saved-btn" hidden>
@@ -198,7 +198,7 @@
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" hidden></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="js/data.js"></script>
 <script src="js/theme.js"></script>
