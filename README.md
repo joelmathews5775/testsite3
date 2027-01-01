@@ -1,2 +1,2 @@
 # draftedux
-DRAFTED UX — Real briefs. Stronger portfolios.
+DRAFTED UX — Realistic briefs. Stronger portfolios.

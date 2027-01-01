@@ -860,7 +860,7 @@ select, input {
    Responsive
    ========================================================= */
 
-@media (max-width: 1139.98px) {
+@media (max-width: 1199.98px) {
   /* Binary switch, not a partial wrap: below this width the footer's
      items stack into a single column instead of letting some
      stay on the row while others wrap alone onto a second line. */

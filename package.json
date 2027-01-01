@@ -1,7 +1,7 @@
 {
   "name": "drafted-ux",
   "private": true,
-  "description": "DRAFTED UX — Real briefs. Stronger portfolios.",
+  "description": "DRAFTED UX — Realistic briefs. Stronger portfolios.",
   "scripts": {
     "build": "node build.js"
   },
