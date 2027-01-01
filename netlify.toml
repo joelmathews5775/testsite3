@@ -3,8 +3,10 @@
 # Environment variables are set in
 # Netlify > Site configuration > Environment variables:
 #   SITE_URL, PATREON_URL, CONTACT_EMAIL      (used by build.js)
-#   PATREON_ACCESS_TOKEN, PATREON_CAMPAIGN_ID (used by the patrons function)
-#   SUPPORTER_NAMES (used by the patrons function: who agreed to be listed)
+#   PATREON_ACCESS_TOKEN                      (used by the patrons function)
+#   PATREON_CAMPAIGN_ID                       (patrons function, optional)
+#   SUPPORTER_OPT_OUT                         (patrons function, optional:
+#       names or Patreon user IDs of supporters who asked not to be listed)
 # Make sure each one is available to the scopes that use it: "Builds" for
 # the first group, "Functions" for the second.
 
